@@ -1,0 +1,12 @@
+{
+  "title": "CercaX — Tu comunidad, más cerca",
+  "language": "es",
+  "description": "Conecta a vecinos y estudiantes de Cunduacán para encontrar, compartir y acordar préstamos o intercambios de recursos cercanos con mapas y contacto por WhatsApp.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

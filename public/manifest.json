@@ -1,0 +1,26 @@
+{
+  "name": "CercaX — Tu comunidad, más cerca",
+  "short_name": "CercaX",
+  "description": "Plataforma hiperlocal para compartir herramientas, espacios y conocimientos entre vecinos y estudiantes de Cunduacán, Tabasco.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafb",
+  "theme_color": "#0f766e",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

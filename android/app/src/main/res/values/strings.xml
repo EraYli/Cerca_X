@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">CercaX</string>
+    <string name="title_activity_main">CercaX</string>
+    <string name="package_name">com.cercax.app</string>
+    <string name="custom_url_scheme">com.cercax.app</string>
+</resources>
