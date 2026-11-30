@@ -212,7 +212,8 @@ export function loadStoredAgreements(): Agreement[] {
 
 export function loadStoredUser(): UserProfile {
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.user);
+    localStorage.removeItem(STORAGE_KEYS.user);
+    const raw = sessionStorage.getItem(STORAGE_KEYS.user);
     if (!raw) return DEFAULT_USER;
     const parsed = JSON.parse(raw) as Partial<UserProfile>;
     if (!parsed || typeof parsed.name !== "string" || !parsed.name.trim()) {

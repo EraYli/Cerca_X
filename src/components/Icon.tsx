@@ -99,6 +99,12 @@ export function Icon({ name, className = "" }: { name: string; className?: strin
         <path d="M20 21a8 8 0 1 0-16 0" />
       </>
     ),
+    refresh: (
+      <>
+        <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+        <path d="M21 3v5h-5" />
+      </>
+    ),
   };
 
   return (

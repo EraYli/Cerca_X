@@ -119,6 +119,7 @@ export function App() {
   const [rejectTargetId, setRejectTargetId] = useState<number | null>(null);
   const [plan, setPlan] = useState<PlanTier>(loadStoredPlan);
   const [featuredIds, setFeaturedIds] = useState<number[]>(loadStoredFeaturedIds);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -150,7 +151,11 @@ export function App() {
   useEffect(() => {
     if (isSupabaseConfigured) return;
     try {
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+      if (user.registered) {
+        sessionStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+      } else {
+        sessionStorage.removeItem(STORAGE_KEYS.user);
+      }
     } catch {
       setToast("No se pudieron guardar tu perfil en este navegador.");
     }
@@ -239,6 +244,44 @@ export function App() {
     const timer = setTimeout(() => setToast(""), 5000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  const handleRefreshData = async (silent = false) => {
+    if (refreshing || !user.registered) return;
+    setRefreshing(true);
+    try {
+      if (isSupabaseConfigured && user.id) {
+        const [cloudResources, cloudAgreements] = await Promise.all([
+          cloudFetchResources(),
+          cloudFetchAgreements(user.id),
+        ]);
+        setResources(cloudResources);
+        setAgreements(cloudAgreements);
+      } else {
+        setResources(loadStoredResources());
+        setAgreements(loadStoredAgreements());
+      }
+      if (!silent) {
+        setToast("Datos actualizados.");
+      }
+    } catch (err) {
+      if (!silent) {
+        setToast(err instanceof Error ? err.message : "No se pudieron actualizar los datos.");
+      }
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!user.registered) return;
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void handleRefreshData(true);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [user.registered, user.id]);
 
   const isResourceFeatured = (resource: Resource) =>
     isSupabaseConfigured
@@ -844,10 +887,21 @@ export function App() {
 
             <button
               type="button"
+              onClick={() => void handleRefreshData(false)}
+              disabled={refreshing}
+              aria-label="Actualizar datos"
+              title="Actualizar datos"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] hover:bg-teal-500/8 disabled:opacity-60 sm:h-12 sm:w-12"
+            >
+              <Icon name="refresh" className={refreshing ? "animate-spin text-[var(--accent)]" : ""} />
+            </button>
+
+            <button
+              type="button"
               aria-label={dark ? "Activar modo claro" : "Activar modo oscuro"}
               aria-pressed={dark}
               onClick={() => setDark((prev) => !prev)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--border)] hover:bg-teal-500/8"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] hover:bg-teal-500/8 sm:h-12 sm:w-12"
             >
               <Icon name={dark ? "sun" : "moon"} />
             </button>
